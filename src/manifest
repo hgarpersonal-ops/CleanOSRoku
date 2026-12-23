@@ -1,0 +1,16 @@
+title=CleanOS
+subtitle=Super-Canal CleanOS + XuperTV by wastrike
+major_version=1
+minor_version=0
+build_version=52
+copyright=CleanOS by wastrike
+
+mm_icon_focus_hd=pkg:/images/cleanos/icon_focus_hd.png
+mm_icon_side_hd=pkg:/images/cleanos/icon_side_hd.png
+splash_screen_fhd=pkg:/images/cleanos/splash_fhd.png
+splash_color=#060812
+splash_min_time=600
+
+ui_resolutions=fhd
+rsg_version=1.2
+bs_const=CONST_DEBUG=false

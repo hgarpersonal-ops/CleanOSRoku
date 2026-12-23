@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="TranslateTask" extends="Task">
+  <interface>
+    <field id="text" type="string" />
+    <field id="contentId" type="string" />
+    <field id="translated" type="string" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/Tasks/TranslateTask.brs" />
+</component>

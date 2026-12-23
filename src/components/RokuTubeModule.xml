@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="RokuTubeModule" extends="Group">
+  <interface>
+    <function name="StartRokuTube" />
+    <function name="StopRokuTube" />
+  </interface>
+  <children>
+    <Rectangle width="1920" height="1080" color="0x060708FF" />
+    <Group id="rtLoading" visible="false">
+      <BusySpinner translation="[920, 460]" />
+      <Label text="Cargando RokuTube..." translation="[460, 560]" width="1000" height="44" horizAlign="center" color="0xF8FAFCFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="26" />
+      </Label>
+    </Group>
+  </children>
+  <script type="text/brightscript">
+    <![CDATA[
+    sub init()
+        m.rtLoading = m.top.FindNode("rtLoading")
+        m.libLoaded = false
+        m.libNode   = invalid
+    end sub
+
+    sub StartRokuTube()
+        scene = m.top.GetScene()
+        if scene <> invalid
+            scene.exitChannel = false
+            scene.libSceneCreated = false
+        end if
+        if m.global <> invalid and not m.global.HasField("loadingIndicator")
+            m.global.AddFields({ loadingIndicator: m.rtLoading })
+        end if
+        if m.libLoaded
+            LaunchLibScene()
+            return
+        end if
+        m.rtLoading.visible = true
+        if m.libNode <> invalid
+            m.libNode.UnobserveField("loadStatus")
+            scene.RemoveChild(m.libNode)
+        end if
+        m.libNode = scene.CreateChild("ComponentLibrary")
+        m.libNode.ObserveField("loadStatus", "OnLibLoadStatus")
+        m.libNode.uri = "pkg:/lib/playlet-lib.zip"
+    end sub
+
+    sub OnLibLoadStatus()
+        if m.libNode = invalid then return
+        st = m.libNode.loadStatus
+        print "[CleanOS-RokuTube] ComponentLibrary status="; st
+        if st = "ready"
+            m.libLoaded = true
+            LaunchLibScene()
+        else if st = "failed"
+            m.rtLoading.visible = false
+            print "[CleanOS-RokuTube] Failed to load playlet-lib.zip"
+        end if
+    end sub
+
+    sub LaunchLibScene()
+        m.rtLoading.visible = false
+        scene = m.top.GetScene()
+        if scene = invalid then return
+        container = scene.FindNode("MainSceneContainer")
+        if container = invalid then return
+        container.RemoveChildren(container.GetChildren(-1, 0))
+        container.visible = true
+        scene.playletLibLoadedUrl = { type: "embedded-zip", link: "pkg:/lib/playlet-lib.zip" }
+        child = container.CreateChild("PlayletLib:MainScene")
+        scene.libSceneCreated = true
+        if child <> invalid then child.SetFocus(true)
+    end sub
+
+    sub StopRokuTube()
+        m.rtLoading.visible = false
+        scene = m.top.GetScene()
+        if scene <> invalid
+            container = scene.FindNode("MainSceneContainer")
+            if container <> invalid
+                container.RemoveChildren(container.GetChildren(-1, 0))
+                container.visible = false
+            end if
+        end if
+    end sub
+    ]]>
+  </script>
+</component>

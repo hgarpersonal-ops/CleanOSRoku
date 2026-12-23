@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SetupScreen" extends="Group">
+  <interface>
+    <field id="status" type="string" value="" onChange="OnStatusChanged" />
+    <field id="busy" type="boolean" value="false" onChange="OnBusyChanged" />
+    <field id="pairCode" type="string" value="" onChange="OnPairChanged" />
+    <field id="pairState" type="string" value="" onChange="OnPairChanged" />
+    <field id="pairDeviceInfo" type="string" value="" onChange="OnPairChanged" />
+    <field id="canTrial" type="boolean" value="false" onChange="OnPairChanged" />
+    <field id="trialBusy" type="boolean" value="false" onChange="OnPairChanged" />
+  </interface>
+  <children>
+    <Rectangle width="1920" height="1080" color="0x040814FF" />
+    <Poster id="splashPoster"
+      uri="pkg:/images/splash_fhd.jpg"
+      width="1920" height="1080"
+      loadWidth="1920" loadHeight="1080"
+      loadDisplayMode="scaleToZoom" />
+    <Group id="loadBarGroup" visible="false" translation="[640, 968]">
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="640" height="8" blendColor="0xFFFFFF2E" />
+      <Group clippingRect="[0, 0, 640, 8]">
+        <Poster id="loadBarFill" uri="pkg:/images/ui/pill_white.9.png" width="220" height="8" translation="[-220, 0]" blendColor="0x9333EAFF" />
+      </Group>
+      <Animation id="loadBarAnim" duration="1.25" repeat="true" easeFunction="inOutCubic">
+        <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[-220, 0], [640, 0]]" fieldToInterp="loadBarFill.translation" />
+      </Animation>
+    </Group>
+    <Label id="setupHint"
+      visible="false"
+      text=""
+      color="0xF8FAFCFF"
+      horizAlign="center"
+      vertAlign="center"
+      width="1000"
+      height="32"
+      translation="[460, 992]">
+      <Font role="font" uri="font:MediumBoldSystemFont" size="24" />
+    </Label>
+    <Group id="pairCard" visible="false" translation="[410, 118]">
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="1104" height="804" translation="[-2, -2]" blendColor="0xFFFFFF44" />
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="1100" height="800" blendColor="0x0E1220F4" />
+      <Rectangle width="1100" height="6" translation="[0, 0]" color="0x7C3AEDFF" />
+      <Label text="ACTIVACIÓN DE DISPOSITIVO" translation="[50, 28]" width="1000" height="42" horizAlign="center" color="0xC084FCFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="30" />
+      </Label>
+      <Label id="pairSub" text="Envía este código para activar tu dispositivo Roku:" translation="[70, 76]" width="960" height="52" horizAlign="center" vertAlign="center" wrap="true" color="0xE2E8F0FF">
+        <Font role="font" uri="font:SystemFontFile" size="22" />
+      </Label>
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="548" height="128" translation="[276, 138]" blendColor="0x7C3AEDCC" />
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="540" height="120" translation="[280, 142]" blendColor="0x1A1035FF" />
+      <Label id="pairCodeLbl" text="--- ---" translation="[280, 142]" width="540" height="120" horizAlign="center" vertAlign="center" color="0xFFFFFFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="68" />
+      </Label>
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="744" height="58" translation="[178, 282]" blendColor="0xA855F7AA" />
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="740" height="54" translation="[180, 284]" blendColor="0x2E1065EA" />
+      <Label id="pairContactLbl" text="Obtén tu código por WhatsApp: +58 4241435747" translation="[180, 284]" width="740" height="54" horizAlign="center" vertAlign="center" color="0xF3E8FFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+      </Label>
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="964" height="52" translation="[68, 356]" blendColor="0x7C3AED66" />
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="960" height="48" translation="[70, 358]" blendColor="0x1B1438EE" />
+      <Label id="pairPlansLbl" text="Planes:  Prueba 24h Gratis  ·  Mensual $2  ·  Trimestral $5  ·  Anual $14" translation="[84, 358]" width="932" height="48" horizAlign="center" vertAlign="center" color="0xE9D5FFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="20" />
+      </Label>
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="964" height="222" translation="[68, 424]" blendColor="0xFFFFFF22" />
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="960" height="218" translation="[70, 426]" blendColor="0x161B2EE8" />
+      <Label text="¿POR QUÉ SE COBRA UN MÓDICO APORTE?" translation="[96, 442]" width="908" height="32" horizAlign="center" color="0xC084FCFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="19" />
+      </Label>
+      <Label text="Optimizamos la interfaz, la rapidez de respuesta y el soporte nativo en Roku para brindarte una experiencia fluida. Realizamos ajustes continuos en la plataforma, mantenimiento de servidores y actualizaciones constantes en películas, series y TV en vivo para evitar caídas. Este módico aporte cubre la infraestructura y te garantiza soporte directo." translation="[96, 480]" width="908" height="148" horizAlign="center" vertAlign="top" wrap="true" color="0xCBD5E1FF">
+        <Font role="font" uri="font:SystemFontFile" size="19" />
+      </Label>
+      <Group id="trialBtnGroup" translation="[280, 656]" visible="false">
+        <Poster uri="pkg:/images/ui/pill_white.9.png" width="544" height="58" translation="[-2, -2]" blendColor="0xFFFFFFFF" />
+        <Poster uri="pkg:/images/ui/pill_white.9.png" width="540" height="54" blendColor="0x15803DFF" />
+        <Label id="trialBtnLbl" text="OK  ·  Activar Prueba Gratis 24h" width="540" height="54" horizAlign="center" vertAlign="center" color="0xFFFFFFFF">
+          <Font role="font" uri="font:BoldSystemFontFile" size="22" />
+        </Label>
+      </Group>
+      <Label id="pairFoot" text="Esta pantalla se desbloqueará automáticamente al aprobarse" translation="[50, 722]" width="1000" height="32" horizAlign="center" color="0x94A3B8FF">
+        <Font role="font" uri="font:SystemFontFile" size="20" />
+      </Label>
+      <Label id="pairModelLbl" text="" translation="[50, 758]" width="1000" height="28" horizAlign="center" color="0x64748BFF">
+        <Font role="font" uri="font:SystemFontFile" size="17" />
+      </Label>
+    </Group>
+  </children>
+  <script type="text/brightscript">
+    <![CDATA[
+    sub init()
+        m.loadBarGroup = m.top.FindNode("loadBarGroup")
+        m.loadBarAnim  = m.top.FindNode("loadBarAnim")
+        m.setupHint    = m.top.FindNode("setupHint")
+        m.pairCard     = m.top.FindNode("pairCard")
+        m.pairSub      = m.top.FindNode("pairSub")
+        m.pairCodeLbl  = m.top.FindNode("pairCodeLbl")
+        m.pairModelLbl = m.top.FindNode("pairModelLbl")
+        m.trialBtnGroup = m.top.FindNode("trialBtnGroup")
+        m.trialBtnLbl   = m.top.FindNode("trialBtnLbl")
+    end sub
+    sub OnBusyChanged()
+        b = (m.top.busy = true)
+        if m.loadBarGroup <> invalid then m.loadBarGroup.visible = b
+        if m.loadBarAnim <> invalid
+            if b then m.loadBarAnim.control = "start" else m.loadBarAnim.control = "stop"
+        end if
+    end sub
+    sub OnStatusChanged()
+        txt = m.top.status
+        if txt = invalid then txt = ""
+        if m.setupHint <> invalid
+            m.setupHint.text = txt
+            m.setupHint.visible = (txt <> "")
+        end if
+    end sub
+    sub OnPairChanged()
+        st = m.top.pairState
+        if st = invalid then st = ""
+        show = (st = "pending" or st = "revoked" or st = "expired")
+        if m.pairCard <> invalid then m.pairCard.visible = show
+        if m.pairSub <> invalid
+            if st = "revoked"
+                m.pairSub.text = "El acceso de este dispositivo fue pausado. Envía este código para reactivarlo:"
+            else if st = "expired"
+                m.pairSub.text = "Tu acceso venció. Envía este código al administrador para renovar:"
+            else
+                m.pairSub.text = "Envía este código al administrador para autorizar este Roku:"
+            end if
+        end if
+        if m.pairCodeLbl <> invalid
+            c = m.top.pairCode
+            if c = invalid then c = ""
+            m.pairCodeLbl.text = c
+        end if
+        if m.pairModelLbl <> invalid
+            info = m.top.pairDeviceInfo
+            if info = invalid then info = ""
+            m.pairModelLbl.text = info
+        end if
+        if m.trialBtnGroup <> invalid
+            m.trialBtnGroup.visible = (show and m.top.canTrial = true)
+        end if
+        if m.trialBtnLbl <> invalid
+            if m.top.trialBusy = true
+                m.trialBtnLbl.text = "Activando prueba de 24h..."
+            else
+                m.trialBtnLbl.text = "OK  ·  Activar Prueba Gratis 24h"
+            end if
+        end if
+    end sub
+    ]]>
+  </script>
+</component>

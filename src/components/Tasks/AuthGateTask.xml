@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="AuthGateTask" extends="Task">
+  <interface>
+    <field id="action"     type="string" value="pair" />
+    <field id="deviceId"   type="string" value="" />
+    <field id="model"      type="string" value="" />
+    <field id="deviceName" type="string" value="" />
+    <field id="resultJson" type="string" value="" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/Tasks/AuthGateTask.brs" />
+</component>

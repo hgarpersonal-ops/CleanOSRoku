@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="TsAudioProxy" extends="Task">
+  <interface>
+    <field id="generation" type="integer" />
+    <field id="srcUrl" type="string" />
+    <field id="headers" type="assocarray" />
+    <field id="audioInfo" type="string" />
+    <field id="targetAudioIdx" type="integer" value="-1" />
+    <field id="probeMeta" type="boolean" value="false" />
+    <field id="stopReq" type="boolean" value="false" />
+    <field id="ready" type="boolean" alwaysNotify="true" />
+    <field id="proxyUrl" type="string" />
+    <field id="contentLengthStr" type="string" value="" alwaysNotify="true" />
+    <field id="detectedTracksJson" type="string" alwaysNotify="true" />
+    <field id="selectedAudioIdx" type="integer" value="-1" />
+    <field id="landedPtsSec" type="float" value="-1" alwaysNotify="true" />
+    <field id="error" type="string" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/source/d29a3.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Tasks/TsAudioProxy.brs" />
+</component>
