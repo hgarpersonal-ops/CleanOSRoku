@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="VideoPlayer" extends="Group">
+  <interface>
+    <field id="columnId"         type="integer" />
+    <field id="channelCode"      type="string" alwaysNotify="true" />
+    <field id="channelName"      type="string" />
+    <field id="channelLogo"      type="string" />
+    <field id="vodPosterUrls"    type="stringarray" />
+    <field id="channelCategory"  type="string" />
+    <field id="channelNumber"    type="string" />
+    <field id="isFavorite"       type="boolean" value="false" alwaysNotify="true" />
+    <field id="vodUrl"           type="string" alwaysNotify="true" />
+    <field id="vodTitle"         type="string" />
+    <field id="vodSeriesContentId" type="string" />
+    <field id="vodContentId"     type="string" alwaysNotify="true" />
+    <field id="state"            type="string" alwaysNotify="true" />
+    <field id="control"          type="string" alwaysNotify="true" />
+    <field id="poke"             type="boolean" alwaysNotify="true" />
+    <field id="transport"        type="string" alwaysNotify="true" />
+    <field id="displayMode"      type="string" value="fullscreen" alwaysNotify="true" />
+    <field id="detectedVideoFormat" type="string" />
+    <field id="detectedVideoCodec" type="string" alwaysNotify="true" />
+    <field id="detectedAudioFormat" type="string" alwaysNotify="true" />
+    <field id="requestGeneration" type="integer" />
+    <field id="stateGeneration" type="integer" />
+    <field id="statusMessage" type="string" alwaysNotify="true" />
+    <field id="lastErrorCode" type="integer" />
+    <field id="lastErrorMessage" type="string" />
+    <field id="lastErrorDetail" type="string" />
+    <field id="vodPlaybackState" type="string" />
+    <field id="menuOpen"         type="boolean" value="false" />
+    <field id="menuAction"       type="string" alwaysNotify="true" />
+    <function name="OpenPlayerMenu" />
+    <function name="ClosePlayerMenu" />
+    <function name="HandleMenuKey" />
+    <function name="HandleVodBarKey" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/source/d29a3.brs" />
+  <script type="text/brightscript" uri="pkg:/source/b540f.brs" />
+  <script type="text/brightscript" uri="pkg:/source/19d6e.brs" />
+  <script type="text/brightscript" uri="pkg:/source/e4b72.brs" />
+  <script type="text/brightscript" uri="pkg:/source/a7f19.brs" />
+  <script type="text/brightscript" uri="pkg:/source/72ab4.brs" />
+  <script type="text/brightscript" uri="pkg:/source/8ce21.brs" />
+  <script type="text/brightscript" uri="pkg:/components/5ac93.brs" />
+  <children>
+    <Rectangle id="playerBg" width="1920" height="1080" color="0x000000FF" />
+    <Group id="videoFrame" clippingRect="[0, 0, 1920, 1080]">
+      <Video id="video" width="1920" height="1080" enableUI="false" enableTrickPlay="false" />
+    </Group>
+    <Group id="liveOsd" visible="false">
+      <!-- Cápsula flotante redondeada estilo cristal morado XuperTV -->
+      <Poster uri="pkg:/images/ui/continue_card.9.png" width="1798" height="134" translation="[61,897]" blendColor="0x9333EAAA" />
+      <Poster uri="pkg:/images/ui/continue_card.9.png" width="1792" height="128" translation="[64,900]" blendColor="0x110C24F2" />
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="6" height="76" translation="[82,926]" blendColor="0xA855F7FF" />
+      <!-- Logo del canal en recuadro redondeado -->
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="96" height="96" translation="[102,916]" blendColor="0x7C3AED66" />
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="92" height="92" translation="[104,918]" blendColor="0x1C1338FF" />
+      <Poster id="liveOsdLogo" width="78" height="78" translation="[111,925]" loadDisplayMode="scaleToFit" />
+      <!-- Píldora EN VIVO redondeada -->
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="104" height="30" translation="[216,920]" blendColor="0xE11D48FF" />
+      <Label text="EN VIVO" translation="[216,920]" width="104" height="30"
+        horizAlign="center" vertAlign="center" color="0xFFFFFFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="15" />
+      </Label>
+      <!-- Píldora FAVORITO redondeada -->
+      <Group id="liveOsdFavGroup" translation="[330,920]" visible="false">
+        <Poster uri="pkg:/images/ui/pill_white.9.png" width="146" height="30" blendColor="0x422006EE" />
+        <Poster uri="pkg:/images/ui/star_gold.png" width="18" height="18" translation="[10,6]" loadDisplayMode="scaleToFit" />
+        <Label text="FAVORITO" translation="[34,0]" width="104" height="30" vertAlign="center" color="0xFDE047FF">
+          <Font role="font" uri="font:BoldSystemFontFile" size="15" />
+        </Label>
+      </Group>
+      <Label id="liveOsdCategory" translation="[332,920]" width="560" height="30" vertAlign="center" color="0xD8B4FEFF" visible="false">
+        <Font role="font" uri="font:BoldSystemFontFile" size="19" />
+      </Label>
+      <Label id="liveOsdTitle" translation="[216,956]" width="790" height="50" vertAlign="center" ellipsisText="..." color="0xFFFFFFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="34" />
+      </Label>
+      <Rectangle width="2" height="72" translation="[1024,928]" color="0xA855F744" />
+      <!-- Píldora de controles derecha (2 líneas claras y legibles) -->
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="772" height="72" translation="[1054,928]" blendColor="0x7C3AED44" />
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="768" height="68" translation="[1056,930]" blendColor="0x1D133AE6" />
+      <Label text="Arriba/Abajo: Cambiar canal  &#x00B7;  Izquierda: Lista de canales"
+        translation="[1066,934]" width="748" height="30" horizAlign="center" vertAlign="center" color="0xF3E8FFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="19" />
+      </Label>
+      <Label text="OK: Men&#x00FA;  &#x00B7;  Atr&#x00E1;s: Salir"
+        translation="[1066,964]" width="748" height="28" horizAlign="center" vertAlign="center" color="0xD8B4FEFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="19" />
+      </Label>
+    </Group>
+    <Animation id="liveOsdInAnim" duration="0.28" repeat="false" easeFunction="outCubic">
+      <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[0, 64], [0, 0]]" fieldToInterp="liveOsd.translation" />
+      <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="liveOsd.opacity" />
+    </Animation>
+    <Animation id="liveOsdOutAnim" duration="0.24" repeat="false" easeFunction="inCubic">
+      <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[0, 0], [0, 64]]" fieldToInterp="liveOsd.translation" />
+      <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="liveOsd.opacity" />
+    </Animation>
+    <Group id="liveStatus" visible="false">
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="926" height="68" translation="[497,810]" blendColor="0x9333EACC" />
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="920" height="62" translation="[500,813]" blendColor="0x140E2AF2" />
+      <Label id="liveStatusLabel" translation="[524,813]" width="872" height="62"
+        horizAlign="center" vertAlign="center" color="0xF3E8FFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="23" />
+      </Label>
+    </Group>
+    <Group id="osd" visible="false">
+      <!-- Scrims compactos y delgados para dejar libre casi toda la película -->
+      <Rectangle color="0x05070D42" width="1920" height="76" translation="[0,0]" />
+      <Rectangle color="0x04060CA4" width="1920" height="284" translation="[0,796]" />
+
+      <!-- Esquina superior izquierda: píldora frosted glass solo con códec -->
+      <Poster id="vodTopQualBorder" uri="pkg:/images/ui/badge_pill.9.png" width="210" height="40" translation="[64,18]" blendColor="0xFFFFFF44" />
+      <Poster id="vodTopQualBg" uri="pkg:/images/ui/badge_pill.9.png" width="206" height="36" translation="[66,20]" blendColor="0x161B26CC" />
+      <Label id="vodTopQualLbl" text="VOD" color="0xF8FAFCFF" translation="[66,20]" width="206" height="36" horizAlign="center" vertAlign="center" ellipsisText="...">
+        <Font role="font" uri="font:BoldSystemFontFile" size="18" />
+      </Label>
+
+      <!-- Esquina superior derecha: píldora frosted glass con hora 12h AM/PM -->
+      <Poster id="vodClockBorder" uri="pkg:/images/ui/badge_pill.9.png" width="194" height="42" translation="[1662,17]" blendColor="0xFFFFFF44" />
+      <Poster id="vodClockBg" uri="pkg:/images/ui/badge_pill.9.png" width="190" height="38" translation="[1664,19]" blendColor="0x161B26CC" />
+      <Label id="osdClock" text="" translation="[1664,19]" width="190" height="38" color="0xF8FAFCFF" horizAlign="center" vertAlign="center">
+        <Font role="font" uri="font:BoldSystemFontFile" size="25" />
+      </Label>
+      <Label id="osdCategory" text="" visible="false" />
+      <Label id="osdChNumber" text="" visible="false" />
+
+      <!-- Portada abajo a la izquierda al lado del reproductor -->
+      <Poster id="vodCoverFrame" uri="pkg:/images/ui/card_white.9.png" width="128" height="186" translation="[66,806]" blendColor="0xFFFFFF66" />
+      <Rectangle width="122" height="180" translation="[69,809]" color="0x4F01A3DD" />
+      <Rectangle width="116" height="174" translation="[72,812]" color="0x080B14FF" />
+      <Poster id="vodCoverPoster" width="114" height="172" loadWidth="180" loadHeight="270" translation="[73,813]" loadDisplayMode="scaleToFit"
+        loadingBitmapUri="pkg:/images/ui/poster_placeholder.png"
+        failedBitmapUri="pkg:/images/ui/poster_placeholder.png" />
+
+      <!-- Título arriba alineado con la barra + píldora morada de idioma al lado -->
+      <Label id="osdTitle" text="" translation="[222,808]" width="1190" height="50" ellipsisText="..." color="0xFFFFFFFF" vertAlign="center">
+        <Font role="font" uri="font:BoldSystemFontFile" size="38" />
+      </Label>
+      <Label id="osdProgram" text="Reproduciendo" translation="[222,860]" width="1190" height="30" ellipsisText="..." color="0xE2E8F0FF" vertAlign="center">
+        <Font role="font" uri="font:SystemFontFile" size="20" />
+      </Label>
+
+      <!-- Píldora morada de idioma al lado del título -->
+      <Poster id="vodAudioPillBorder" uri="pkg:/images/ui/pill_white.9.png" width="254" height="44" translation="[1446,818]" blendColor="0xA855F7DD" />
+      <Poster id="vodAudioPillBg" uri="pkg:/images/ui/pill_white.9.png" width="250" height="40" translation="[1448,820]" blendColor="0x3B0764EB" />
+      <Label id="vodAudioPillLbl" text="Español" translation="[1448,820]" width="250" height="40" horizAlign="center" vertAlign="center" color="0xF3E8FFFF" ellipsisText="...">
+        <Font role="font" uri="font:BoldSystemFontFile" size="19" />
+      </Label>
+
+      <!-- Cápsula flotante centrada cristal esmerilado con barra morada #4F01A3 -->
+      <Poster id="vodBarBoxBorder" uri="pkg:/images/ui/card_white.9.png" width="1480" height="74" translation="[220,906]" blendColor="0xFFFFFF55" />
+      <Poster id="vodBarBoxBg" uri="pkg:/images/ui/card_white.9.png" width="1476" height="70" translation="[222,908]" blendColor="0x121624DC" />
+
+      <Poster id="vodPlayRing" uri="pkg:/images/ui/pill_white.9.png" width="50" height="50" translation="[238,918]" blendColor="0xFFFFFF55" />
+      <Poster id="vodPlayPillBg" uri="pkg:/images/ui/pill_white.9.png" width="46" height="46" translation="[240,920]" blendColor="0x4F01A3FF" />
+      <Poster id="vodPlayIcon" uri="pkg:/images/ui/play.png" width="20" height="20" loadWidth="24" loadHeight="24" translation="[254,933]" loadDisplayMode="scaleToFit" visible="false" />
+      <Group id="vodPauseIcon" visible="true">
+        <Rectangle width="5" height="18" translation="[255,934]" color="0xFFFFFFFF" />
+        <Rectangle width="5" height="18" translation="[266,934]" color="0xFFFFFFFF" />
+      </Group>
+
+      <Label id="vodElapsedLbl" text="0:00" translation="[304,925]" width="112" height="36" vertAlign="center" color="0xFFFFFFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="22" />
+      </Label>
+
+      <Rectangle id="progressBg" width="1056" height="8" translation="[428,939]" color="0xFFFFFF38" />
+      <Rectangle id="progressFill" width="0" height="8" translation="[428,939]" color="0x4F01A3FF" />
+      <Rectangle id="progressKnobHalo" width="24" height="24" translation="[416,931]" color="0x4F01A3B0" visible="false" />
+      <Rectangle id="progressKnob" width="16" height="16" translation="[420,935]" color="0xFFFFFFFF" visible="false" />
+
+      <Label id="vodTotalLbl" text="--:--" translation="[1496,925]" width="120" height="36" horizAlign="right" vertAlign="center" color="0xE2E8F0FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="22" />
+      </Label>
+
+      <!-- Botón de Ajustes (rueda de engranaje) al extremo derecho de la barra -->
+      <Poster id="vodSettingsRing" uri="pkg:/images/ui/pill_white.9.png" width="50" height="50" translation="[1632,918]" blendColor="0xFFFFFF66" />
+      <Poster id="vodSettingsBg" uri="pkg:/images/ui/pill_white.9.png" width="46" height="46" translation="[1634,920]" blendColor="0x4F01A3E6" />
+      <Poster id="vodSettingsIcon" uri="pkg:/images/ui/gear.png" width="24" height="24" loadWidth="32" loadHeight="32" translation="[1645,931]" loadDisplayMode="scaleToFit" />
+
+      <!-- Ayuda de control centrada debajo de la cápsula -->
+      <Label id="backHint" text="Izq/Der Barra   &#x00B7;   OK Seleccionar   &#x00B7;   Rew / FF Retroceder / Adelantar   &#x00B7;   Atr&#x00E1;s Salir"
+        color="0xCBD5E1FF" translation="[220,1000]" width="1480" height="32" horizAlign="center" vertAlign="center">
+        <Font role="font" uri="font:SystemFontFile" size="20" />
+      </Label>
+
+      <Label id="avInfo" text="" color="0xD8B4FEFF" translation="[226,722]" width="900" height="36" visible="false">
+        <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+      </Label>
+
+      <!-- Nodos heredados ocultos para compatibilidad -->
+      <Poster id="osdLogo" width="1" height="1" translation="[0,0]" visible="false" />
+      <Rectangle id="liveBadge" width="1" height="1" visible="false" />
+      <Label id="liveBadgeLbl" text="" visible="false" />
+      <Rectangle id="directoBadge" width="1" height="1" visible="false" />
+      <Label id="directoLbl" text="" visible="false" />
+    </Group>
+    <Group id="subGroup" visible="false">
+      <Label id="subShadow" translation="[142,812]" width="1636" height="156"
+        horizAlign="center" vertAlign="bottom" wrap="true" color="0x000000E6">
+        <Font role="font" uri="font:BoldSystemFontFile" size="46" />
+      </Label>
+      <Label id="subLabel" translation="[140,810]" width="1640" height="156"
+        horizAlign="center" vertAlign="bottom" wrap="true" color="0xFFFFFFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="46" />
+      </Label>
+    </Group>
+    <Group id="playerMenu" visible="false" />
+    <Animation id="vodOsdInAnim" duration="0.26" repeat="false" easeFunction="outCubic">
+      <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[0, 36], [0, 0]]" fieldToInterp="osd.translation" />
+      <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="osd.opacity" />
+    </Animation>
+    <Animation id="vodOsdOutAnim" duration="0.22" repeat="false" easeFunction="inCubic">
+      <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[0, 0], [0, 36]]" fieldToInterp="osd.translation" />
+      <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="osd.opacity" />
+    </Animation>
+    <Animation id="menuInAnim" duration="0.22" repeat="false" easeFunction="outCubic">
+      <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[0, 28], [0, 0]]" fieldToInterp="playerMenu.translation" />
+      <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="playerMenu.opacity" />
+    </Animation>
+    <BusySpinner id="spinner"
+      translation="[920, 490]"
+      visible="true" />
+  </children>
+</component>

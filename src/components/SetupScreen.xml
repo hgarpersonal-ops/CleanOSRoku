@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SetupScreen" extends="Group">
+  <interface>
+    <field id="status" type="string" value="" onChange="OnStatusChanged" />
+    <field id="busy" type="boolean" value="false" onChange="OnBusyChanged" />
+    <field id="pairCode" type="string" value="" onChange="OnPairChanged" />
+    <field id="pairState" type="string" value="" onChange="OnPairChanged" />
+    <field id="pairDeviceInfo" type="string" value="" onChange="OnPairChanged" />
+    <field id="canTrial" type="boolean" value="false" onChange="OnPairChanged" />
+    <field id="trialBusy" type="boolean" value="false" onChange="OnPairChanged" />
+  </interface>
+  <children>
+    <Rectangle width="1920" height="1080" color="0x040814FF" />
+    <Poster id="splashPoster"
+      uri="pkg:/images/splash_fhd.jpg"
+      width="1920" height="1080"
+      loadWidth="1920" loadHeight="1080"
+      loadDisplayMode="scaleToZoom" />
+    <Group id="loadBarGroup" visible="false" translation="[640, 968]">
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="640" height="8" blendColor="0xFFFFFF2E" />
+      <Group clippingRect="[0, 0, 640, 8]">
+        <Poster id="loadBarFill" uri="pkg:/images/ui/pill_white.9.png" width="220" height="8" translation="[-220, 0]" blendColor="0x9333EAFF" />
+      </Group>
+      <Animation id="loadBarAnim" duration="1.25" repeat="true" easeFunction="inOutCubic">
+        <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[-220, 0], [640, 0]]" fieldToInterp="loadBarFill.translation" />
+      </Animation>
+    </Group>
+    <Label id="setupHint"
+      visible="false"
+      text=""
+      color="0xF8FAFCFF"
+      horizAlign="center"
+      vertAlign="center"
+      width="1000"
+      height="32"
+      translation="[460, 992]">
+      <Font role="font" uri="font:MediumBoldSystemFont" size="24" />
+    </Label>
+    <Group id="pairCard" visible="false" translation="[120, 110]">
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="1684" height="844" translation="[-2, -2]" blendColor="0xFFFFFF44" />
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="1680" height="840" blendColor="0x0E1220F6" />
+      <Rectangle width="1680" height="6" translation="[0, 0]" color="0x7C3AEDFF" />
+
+      <!-- Columna izquierda: código, plan, explicación y prueba 24h -->
+      <Label text="ACTIVACIÓN DE DISPOSITIVO" translation="[46, 30]" width="890" height="42" horizAlign="center" color="0xC084FCFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="30" />
+      </Label>
+      <Label id="pairSub" text="Envía este código para activar tu dispositivo Roku:" translation="[46, 78]" width="890" height="52" horizAlign="center" vertAlign="center" wrap="true" color="0xE2E8F0FF">
+        <Font role="font" uri="font:SystemFontFile" size="22" />
+      </Label>
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="548" height="126" translation="[217, 138]" blendColor="0x7C3AEDCC" />
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="540" height="118" translation="[221, 142]" blendColor="0x1A1035FF" />
+      <Label id="pairCodeLbl" text="--- ---" translation="[221, 142]" width="540" height="118" horizAlign="center" vertAlign="center" color="0xFFFFFFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="68" />
+      </Label>
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="764" height="58" translation="[109, 278]" blendColor="0xA855F7AA" />
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="760" height="54" translation="[111, 280]" blendColor="0x2E1065EA" />
+      <Label id="pairContactLbl" text="Obtén tu activación por WhatsApp: +58 4241435747" translation="[111, 280]" width="760" height="54" horizAlign="center" vertAlign="center" color="0xF3E8FFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="23" />
+      </Label>
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="894" height="54" translation="[44, 350]" blendColor="0xFCD53599" />
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="890" height="50" translation="[46, 352]" blendColor="0x2B2106EE" />
+      <Label id="pairPlansLbl" text="Pago único: $10 USDT (de por vida)  ·  Prueba 24h Gratis" translation="[56, 352]" width="870" height="50" horizAlign="center" vertAlign="center" color="0xFEF08AFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="22" />
+      </Label>
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="894" height="232" translation="[44, 418]" blendColor="0xFFFFFF22" />
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="890" height="228" translation="[46, 420]" blendColor="0x161B2EE8" />
+      <Label text="¿POR QUÉ SE COBRA UN MÓDICO APORTE?" translation="[70, 438]" width="842" height="32" horizAlign="center" color="0xC084FCFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="19" />
+      </Label>
+      <Label text="Optimizamos la interfaz, la rapidez de respuesta y el soporte nativo en Roku para brindarte una experiencia fluida. Realizamos ajustes continuos en la plataforma, mantenimiento de servidores y actualizaciones constantes en películas, series y TV en vivo para evitar caídas. Este pago único cubre la infraestructura y te garantiza soporte directo." translation="[70, 476]" width="842" height="156" horizAlign="center" vertAlign="top" wrap="true" color="0xCBD5E1FF">
+        <Font role="font" uri="font:SystemFontFile" size="19" />
+      </Label>
+      <Group id="trialBtnGroup" translation="[221, 668]" visible="false">
+        <Poster uri="pkg:/images/ui/pill_white.9.png" width="544" height="58" translation="[-2, -2]" blendColor="0xFFFFFFFF" />
+        <Poster uri="pkg:/images/ui/pill_white.9.png" width="540" height="54" blendColor="0x15803DFF" />
+        <Label id="trialBtnLbl" text="OK  ·  Activar Prueba Gratis 24h" width="540" height="54" horizAlign="center" vertAlign="center" color="0xFFFFFFFF">
+          <Font role="font" uri="font:BoldSystemFontFile" size="22" />
+        </Label>
+      </Group>
+
+      <!-- Separador vertical -->
+      <Rectangle width="2" height="692" translation="[965, 36]" color="0xFFFFFF22" />
+
+      <!-- Columna derecha: 2 QRs lado a lado (Binance Pay + Telegram) -->
+      <Label text="PAGO Y COMUNIDAD" translation="[996, 30]" width="644" height="40" horizAlign="center" vertAlign="center" color="0xE2E8F0FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="26" />
+      </Label>
+
+      <!-- QR Binance Pay -->
+      <Label text="BINANCE PAY" translation="[996, 84]" width="308" height="34" horizAlign="center" vertAlign="center" color="0xFCD535FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="22" />
+      </Label>
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="286" height="286" translation="[1007, 124]" blendColor="0xFCD535CC" />
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="280" height="280" translation="[1010, 127]" blendColor="0xFFFFFFFF" />
+      <Poster id="binanceQr"
+        uri="pkg:/images/ui/binance_qr.png"
+        width="262" height="262"
+        loadWidth="440" loadHeight="440"
+        translation="[1019, 136]"
+        loadDisplayMode="scaleToFit" />
+      <Label text="hacosta0302" translation="[996, 418]" width="308" height="32" horizAlign="center" vertAlign="center" color="0xF8FAFCFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="22" />
+      </Label>
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="300" height="42" translation="[1000, 456]" blendColor="0xFCD535AA" />
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="296" height="38" translation="[1002, 458]" blendColor="0x2B2106EE" />
+      <Label text="$10 USDT · De por vida" translation="[1002, 458]" width="296" height="38" horizAlign="center" vertAlign="center" color="0xFEF08AFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="18" />
+      </Label>
+
+      <!-- QR Grupo Telegram -->
+      <Label text="GRUPO TELEGRAM" translation="[1332, 84]" width="308" height="34" horizAlign="center" vertAlign="center" color="0x38BDF8FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="22" />
+      </Label>
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="286" height="286" translation="[1343, 124]" blendColor="0x38BDF8CC" />
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="280" height="280" translation="[1346, 127]" blendColor="0xFFFFFFFF" />
+      <Poster id="telegramQr"
+        uri="pkg:/images/ui/telegram_qr.png"
+        width="262" height="262"
+        loadWidth="440" loadHeight="440"
+        translation="[1355, 136]"
+        loadDisplayMode="scaleToFit" />
+      <Label text="@XUPERTVROKU" translation="[1332, 418]" width="308" height="32" horizAlign="center" vertAlign="center" color="0xF8FAFCFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="21" />
+      </Label>
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="300" height="42" translation="[1336, 456]" blendColor="0x38BDF8AA" />
+      <Poster uri="pkg:/images/ui/pill_white.9.png" width="296" height="38" translation="[1338, 458]" blendColor="0x082F49EE" />
+      <Label text="Soporte y novedades" translation="[1338, 458]" width="296" height="38" horizAlign="center" vertAlign="center" color="0xBAE6FDFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="18" />
+      </Label>
+
+      <!-- Aviso de reporte de pago + grupo -->
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="644" height="196" translation="[996, 526]" blendColor="0x22C55E66" />
+      <Poster uri="pkg:/images/ui/card_white.9.png" width="640" height="192" translation="[998, 528]" blendColor="0x0B2416EE" />
+      <Label text="¿YA REALIZASTE EL PAGO?" translation="[1020, 548]" width="596" height="32" horizAlign="center" color="0x86EFACFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="21" />
+      </Label>
+      <Label text="Reporta tu pago al WhatsApp +58 4241435747 junto con tu código en pantalla para activar tu Roku de inmediato." translation="[1024, 588]" width="588" height="68" horizAlign="center" vertAlign="top" wrap="true" color="0xF1F5F9FF">
+        <Font role="font" uri="font:SystemFontFile" size="19" />
+      </Label>
+      <Label text="Escanea el QR de Telegram para unirte a la comunidad @XUPERTVROKU y recibir actualizaciones." translation="[1024, 658]" width="588" height="52" horizAlign="center" vertAlign="top" wrap="true" color="0xBAE6FDFF">
+        <Font role="font" uri="font:SystemFontFile" size="17" />
+      </Label>
+
+      <!-- Pie -->
+      <Label id="pairFoot" text="Esta pantalla se desbloqueará automáticamente al aprobarse" translation="[46, 756]" width="1588" height="32" horizAlign="center" color="0x94A3B8FF">
+        <Font role="font" uri="font:SystemFontFile" size="20" />
+      </Label>
+      <Label id="pairModelLbl" text="" translation="[46, 792]" width="1588" height="28" horizAlign="center" color="0x64748BFF">
+        <Font role="font" uri="font:SystemFontFile" size="17" />
+      </Label>
+    </Group>
+  </children>
+  <script type="text/brightscript">
+    <![CDATA[
+    sub init()
+        m.loadBarGroup = m.top.FindNode("loadBarGroup")
+        m.loadBarAnim  = m.top.FindNode("loadBarAnim")
+        m.setupHint    = m.top.FindNode("setupHint")
+        m.pairCard     = m.top.FindNode("pairCard")
+        m.pairSub      = m.top.FindNode("pairSub")
+        m.pairCodeLbl  = m.top.FindNode("pairCodeLbl")
+        m.pairModelLbl = m.top.FindNode("pairModelLbl")
+        m.trialBtnGroup = m.top.FindNode("trialBtnGroup")
+        m.trialBtnLbl   = m.top.FindNode("trialBtnLbl")
+    end sub
+    sub OnBusyChanged()
+        b = (m.top.busy = true)
+        if m.loadBarGroup <> invalid then m.loadBarGroup.visible = b
+        if m.loadBarAnim <> invalid
+            if b then m.loadBarAnim.control = "start" else m.loadBarAnim.control = "stop"
+        end if
+    end sub
+    sub OnStatusChanged()
+        txt = m.top.status
+        if txt = invalid then txt = ""
+        if m.setupHint <> invalid
+            m.setupHint.text = txt
+            m.setupHint.visible = (txt <> "")
+        end if
+    end sub
+    sub OnPairChanged()
+        st = m.top.pairState
+        if st = invalid then st = ""
+        show = (st = "pending" or st = "revoked" or st = "expired")
+        if m.pairCard <> invalid then m.pairCard.visible = show
+        if m.pairSub <> invalid
+            if st = "revoked"
+                m.pairSub.text = "El acceso de este dispositivo fue pausado. Envía este código para reactivarlo:"
+            else if st = "expired"
+                m.pairSub.text = "Tu acceso venció. Envía este código al administrador para renovar:"
+            else
+                m.pairSub.text = "Envía este código al administrador para autorizar este Roku:"
+            end if
+        end if
+        if m.pairCodeLbl <> invalid
+            c = m.top.pairCode
+            if c = invalid then c = ""
+            m.pairCodeLbl.text = c
+        end if
+        if m.pairModelLbl <> invalid
+            info = m.top.pairDeviceInfo
+            if info = invalid then info = ""
+            m.pairModelLbl.text = info
+        end if
+        if m.trialBtnGroup <> invalid
+            m.trialBtnGroup.visible = (show and m.top.canTrial = true)
+        end if
+        if m.trialBtnLbl <> invalid
+            if m.top.trialBusy = true
+                m.trialBtnLbl.text = "Activando prueba de 24h..."
+            else
+                m.trialBtnLbl.text = "OK  ·  Activar Prueba Gratis 24h"
+            end if
+        end if
+    end sub
+    ]]>
+  </script>
+</component>

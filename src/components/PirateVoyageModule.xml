@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="PirateVoyageModule" extends="Group">
+    <interface>
+        <field id="deepLink" type="assocarray" onChange="onDeepLink" />
+            <function name="StartPirate" />
+        <function name="StopPirate" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/PirateVoyageModule.brs" />
+
+    <children>
+        <Group id="pirateRoot" scale="[1.5, 1.5]">
+        <!-- Seamless Dual A/B Audio Loops + Soft SFX -->
+        <SoundEffect id="oceanPlayerA" uri="pkg:/sounds/pirate/ocean.wav" volume="85" />
+        <SoundEffect id="oceanPlayerB" uri="pkg:/sounds/pirate/ocean.wav" volume="85" />
+        <SoundEffect id="rainPlayerA" uri="pkg:/sounds/pirate/rain_sea.wav" volume="84" />
+        <SoundEffect id="rainPlayerB" uri="pkg:/sounds/pirate/rain_sea.wav" volume="84" />
+        <SoundEffect id="musicPlayerA" uri="pkg:/sounds/pirate/shanty_ambient.wav" volume="86" />
+        <SoundEffect id="musicPlayerB" uri="pkg:/sounds/pirate/shanty_ambient.wav" volume="86" />
+        <SoundEffect id="sfxBell" uri="pkg:/sounds/pirate/bell.wav" volume="90" />
+        <SoundEffect id="sfxThunder" uri="pkg:/sounds/pirate/thunder.wav" volume="90" />
+        <SoundEffect id="sfxClick" uri="pkg:/sounds/pirate/click.wav" volume="70" />
+
+        <!-- Sky Layer -->
+        <Poster id="skyPoster" uri="pkg:/images/pirate/sky_sunset.png" width="1280" height="720" translation="[0, 0]" />
+
+        <!-- Night Stars Layer -->
+        <Poster id="starsPoster" uri="pkg:/images/pirate/stars.png" width="1280" height="420" translation="[0, 0]" visible="false" />
+
+        <!-- Lightning Bolt Layer (flashes behind clouds & ship) -->
+        <Poster id="lightningPoster" uri="pkg:/images/pirate/lightning_0.png" width="1280" height="440" translation="[0, 0]" visible="false" />
+
+        <!-- Seamless Drifting Clouds -->
+        <Poster id="cloudsPoster" uri="pkg:/images/pirate/clouds.png" width="2560" height="300" translation="[0, 26]" />
+
+        <!-- Water Reflection Shimmer under Sun/Moon -->
+        <Poster id="shimmerPoster" uri="pkg:/images/pirate/shimmer_sunset.png" width="1280" height="280" translation="[0, 415]" opacity="0.75" />
+
+        <!-- Far Ocean Swell (Seamless 2560px loop) -->
+        <Poster id="waveFarPoster" uri="pkg:/images/pirate/wave_far_sunset.png" width="2560" height="220" translation="[0, 398]" />
+
+        <!-- Pirate Galleon (Unified Group for Realistic Pitching & Heave) -->
+        <Group id="shipGroup" scaleRotateCenter="[290, 295]" translation="[350, 184]">
+            <Poster id="shipPoster" uri="pkg:/images/pirate/ship_sunset.png" width="580" height="390" translation="[0, 0]" />
+            <Poster id="flagPoster" uri="pkg:/images/pirate/flag_0.png" width="56" height="36" scaleRotateCenter="[2, 18]" translation="[286, 18]" />
+            <Poster id="lanternGlowPoster" uri="pkg:/images/pirate/lantern_glow.png" width="220" height="220" translation="[28, 178]" opacity="0.85" visible="false" />
+        </Group>
+
+        <!-- Mid Ocean Waves (In front of ship waterline) -->
+        <Poster id="waveMidPoster" uri="pkg:/images/pirate/wave_mid_sunset.png" width="2560" height="220" translation="[0, 466]" />
+
+        <!-- Foreground Ocean Waves -->
+        <Poster id="waveFrontPoster" uri="pkg:/images/pirate/wave_front_sunset.png" width="2560" height="190" translation="[0, 542]" />
+
+        <!-- Optional Soft Rain & Lightning Flash Overlays -->
+        <Group id="rainGroup" visible="false">
+            <Poster id="rainPosterA" uri="pkg:/images/pirate/rain_overlay.png" width="1280" height="720" translation="[0, 0]" opacity="0.55" />
+            <Poster id="rainPosterB" uri="pkg:/images/pirate/rain_overlay.png" width="1280" height="720" translation="[0, -720]" opacity="0.55" />
+        </Group>
+        <Rectangle id="flashOverlay" width="1280" height="720" color="#d8ecffff" opacity="0.0" />
+
+        <!-- Minimalist Desk Clock (Optional corner display) -->
+        <Label id="deskClockLabel" text="18:55" translation="[960, 560]" width="280" height="76" font="font:LargestSystemFont" color="#ffffffaa" horizAlign="right" visible="false" />
+
+        <!-- Minimalist Pomodoro Pill -->
+        <Rectangle id="pomoBg" width="214" height="36" translation="[533, 22]" color="#060f1ebb" visible="false" />
+        <Label id="pomoLabel" text="Enfoque  25:00" translation="[533, 28]" width="214" height="24" font="font:SmallBoldSystemFont" color="#ffe4a3ff" horizAlign="center" visible="false" />
+
+        <!-- Toast -->
+        <Rectangle id="toastBg" width="460" height="34" translation="[410, 66]" color="#060f1ecc" visible="false" />
+        <Label id="toastLabel" text="" translation="[410, 72]" width="460" height="22" font="font:SmallSystemFont" color="#ffe4a3ff" horizAlign="center" visible="false" />
+
+        <!-- Minimalist HUD (Hidden completely in Zen Mode) -->
+        <Group id="hudGroup">
+            <!-- Top-Left Status Pill -->
+            <Rectangle width="330" height="42" translation="[28, 22]" color="#060f1e99" />
+            <Label id="statusLabel" text="18:55  ·  Atardecer  ·  Calma" translation="[42, 31]" width="302" height="24" font="font:SmallSystemFont" color="#eef6ffdd" />
+
+            <!-- Bottom Floating Minimalist Dock (5 Controls) -->
+            <Group id="menuBar" translation="[0, 646]">
+                <Rectangle width="760" height="48" translation="[260, 0]" color="#060f1e9e" />
+
+                <Rectangle id="btnBg0" width="144" height="38" translation="[270, 5]" color="#ffffff00" />
+                <Rectangle id="btnLine0" width="96" height="3" translation="[294, 42]" color="#f4c97aff" visible="true" />
+                <Label id="btnLbl0" text="Oceano" translation="[270, 12]" width="144" height="24" font="font:SmallBoldSystemFont" color="#ffffffff" horizAlign="center" />
+
+                <Rectangle id="btnBg1" width="144" height="38" translation="[419, 5]" color="#ffffff00" />
+                <Rectangle id="btnLine1" width="96" height="3" translation="[443, 42]" color="#f4c97aff" visible="false" />
+                <Label id="btnLbl1" text="Hora: Auto" translation="[419, 12]" width="144" height="24" font="font:SmallBoldSystemFont" color="#ffffffaa" horizAlign="center" />
+
+                <Rectangle id="btnBg2" width="144" height="38" translation="[568, 5]" color="#ffffff00" />
+                <Rectangle id="btnLine2" width="96" height="3" translation="[592, 42]" color="#f4c97aff" visible="false" />
+                <Label id="btnLbl2" text="Calma" translation="[568, 12]" width="144" height="24" font="font:SmallBoldSystemFont" color="#ffffffaa" horizAlign="center" />
+
+                <Rectangle id="btnBg3" width="144" height="38" translation="[717, 5]" color="#ffffff00" />
+                <Rectangle id="btnLine3" width="96" height="3" translation="[741, 42]" color="#f4c97aff" visible="false" />
+                <Label id="btnLbl3" text="Reloj OFF" translation="[717, 12]" width="144" height="24" font="font:SmallBoldSystemFont" color="#ffffffaa" horizAlign="center" />
+
+                <Rectangle id="btnBg4" width="144" height="38" translation="[866, 5]" color="#ffffff00" />
+                <Rectangle id="btnLine4" width="96" height="3" translation="[890, 42]" color="#f4c97aff" visible="false" />
+                <Label id="btnLbl4" text="Pomodoro" translation="[866, 12]" width="144" height="24" font="font:SmallBoldSystemFont" color="#ffffffaa" horizAlign="center" />
+            </Group>
+
+            <Label text="* Modo Zen   ·   Play Audio" translation="[1010, 696]" width="246" height="20" font="font:SmallestSystemFont" color="#ffffff88" horizAlign="right" />
+        </Group>
+
+        <!-- 30 FPS Animation Timer -->
+        <Timer id="animTimer" repeat="true" duration="0.033" />
+            </Group>
+    </children>
+</component>

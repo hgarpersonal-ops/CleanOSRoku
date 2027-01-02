@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="CleanTile" extends="Group">
+  <interface>
+    <field id="itemContent"  type="node"  onChange="OnContent" />
+    <field id="focusPercent" type="float" onChange="OnFocus" />
+  </interface>
+  <children>
+    <Group id="tileRoot" scaleRotateCenter="[220, 124]">
+      <Poster id="glow" uri="pkg:/images/cleanos/tile_glow.png" width="440" height="248" loadWidth="440" loadHeight="248" translation="[0, 0]" loadDisplayMode="scaleToFill" opacity="0.0" blendColor="0xC084FCFF" />
+      <Poster id="ring" uri="pkg:/images/cleanos/tile_focus.png" width="424" height="232" loadWidth="424" loadHeight="232" translation="[8, 8]" loadDisplayMode="scaleToFill" opacity="0.0" blendColor="0xFFFFFFFF" />
+      <Poster id="card" width="412" height="220" loadWidth="412" loadHeight="220" translation="[14, 14]" loadDisplayMode="scaleToFill" />
+      <Group id="modBadge" translation="[28, 28]" visible="false">
+        <Poster uri="pkg:/images/cleanos/pill_white.9.png" width="102" height="28" blendColor="0x7C3AEDEE" />
+        <Label text="INTEGRADA" width="102" height="28" horizAlign="center" vertAlign="center" color="0xFFFFFFFF">
+          <Font role="font" uri="font:BoldSystemFontFile" size="13" />
+        </Label>
+      </Group>
+      <Poster id="favBadge" uri="pkg:/images/cleanos/star_gold.png" width="26" height="26" loadWidth="26" loadHeight="26" translation="[386, 28]" visible="false" />
+    </Group>
+  </children>
+  <script type="text/brightscript">
+    <![CDATA[
+    sub init()
+        m.tileRoot = m.top.FindNode("tileRoot")
+        m.glow     = m.top.FindNode("glow")
+        m.card     = m.top.FindNode("card")
+        m.ring     = m.top.FindNode("ring")
+        m.modBadge = m.top.FindNode("modBadge")
+        m.favBadge = m.top.FindNode("favBadge")
+    end sub
+    sub OnContent()
+        c = m.top.itemContent
+        if c = invalid then return
+        m.card.uri = c.HDPosterUrl
+        if c.HasField("accentHex") and c.accentHex <> "" then m.glow.blendColor = c.accentHex
+        m.favBadge.visible = (c.HasField("isFav") and c.isFav = true)
+        m.modBadge.visible = (c.HasField("isModule") and c.isModule = true)
+    end sub
+    sub OnFocus()
+        f = m.top.focusPercent
+        if f = invalid then f = 0.0
+        s = 1.0 + (0.06 * f)
+        m.tileRoot.scale = [s, s]
+        m.ring.opacity = f
+        m.glow.opacity = f * 0.90
+    end sub
+    ]]>
+  </script>
+</component>

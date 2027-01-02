@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="CleanLauncher" extends="Group">
+  <interface>
+    <field id="openModule" type="string" value="" alwaysNotify="true" />
+    <function name="FocusGrid" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/CleanLauncher.brs" />
+  <children>
+    <Rectangle id="bgBase" width="1920" height="1080" color="0x16082EFF" />
+    <Poster id="bgAmbientTop" uri="pkg:/images/cleanos/ambient_glow.png" width="1920" height="1080" loadWidth="960" loadHeight="540" loadDisplayMode="scaleToFill" blendColor="0xA855F7A8" />
+
+    <Group id="topBar" translation="[100, 40]">
+      <Rectangle id="brandAccent" width="5" height="62" translation="[0, 4]" color="0x8B5CF6FF" />
+      <Label text="CleanOS" translation="[20, 0]" width="240" height="40" color="0xFFFFFFFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="34" />
+      </Label>
+      <Label text="by wastrike" translation="[178, 10]" width="200" height="26" color="0x94A3B8FF">
+        <Font role="font" uri="font:SystemFontFile" size="18" />
+      </Label>
+      <Label text="Multi Dev Apps" translation="[20, 40]" width="320" height="26" color="0xC4B5FDFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="18" />
+      </Label>
+
+      <Poster uri="pkg:/images/cleanos/pill_white.9.png" width="328" height="48" translation="[1180, 0]" blendColor="0xFFFFFF2E" />
+      <Poster uri="pkg:/images/cleanos/pill_white.9.png" width="324" height="44" translation="[1182, 2]" blendColor="0x111624E6" />
+      <Label id="clockLbl" text="" translation="[1192, 2]" width="304" height="44" horizAlign="center" vertAlign="center" color="0xF8FAFCFF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="20" />
+      </Label>
+
+      <Poster uri="pkg:/images/cleanos/pill_white.9.png" width="194" height="48" translation="[1526, 0]" blendColor="0xFFFFFF2E" />
+      <Poster uri="pkg:/images/cleanos/pill_white.9.png" width="190" height="44" translation="[1528, 2]" blendColor="0x111624E6" />
+      <Poster uri="pkg:/images/cleanos/gear.png" width="22" height="22" translation="[1546, 13]" loadDisplayMode="scaleToFit" blendColor="0xCBD5E1FF" />
+      <Label text="* Ajustes" translation="[1576, 2]" width="132" height="44" horizAlign="left" vertAlign="center" color="0xE2E8F0FF">
+        <Font role="font" uri="font:BoldSystemFontFile" size="19" />
+      </Label>
+    </Group>
+
+    <Group id="spotBar" translation="[246, 180]">
+      <Label id="spotTitle" text="XuperTV" width="960" height="54" color="0xFFFFFFFF" ellipsisText="...">
+        <Font role="font" uri="font:BoldSystemFontFile" size="44" />
+      </Label>
+      <Label id="spotSub" text="TV en Vivo · Películas · Series (Integrada en CleanOS)" translation="[0, 60]" width="960" height="32" color="0x94A3B8FF">
+        <Font role="font" uri="font:SystemFontFile" size="21" />
+      </Label>
+      <Label id="countLbl" text="" translation="[1074, 24]" width="354" height="32" horizAlign="right" color="0x64748BFF">
+        <Font role="font" uri="font:SystemFontFile" size="19" />
+      </Label>
+    </Group>
+
+    <MarkupGrid
+      id="appGrid"
+      translation="[246, 336]"
+      itemComponentName="CleanTile"
+      numColumns="3"
+      numRows="1"
+      itemSize="[440, 248]"
+      itemSpacing="[54, 44]"
+      vertFocusAnimationStyle="fixedFocus"
+      focusBitmapBlendColor="0x00000000"
+      focusFootprintBlendColor="0x00000000"
+      drawFocusFeedback="false" />
+
+    <Label id="toastLbl" text="" translation="[460, 998]" width="1000" height="36" horizAlign="center" vertAlign="center" color="0xE9D5FFFF" visible="false">
+      <Font role="font" uri="font:BoldSystemFontFile" size="22" />
+    </Label>
+
+    <Group id="menuOverlay" focusable="true" visible="false" />
+  </children>
+</component>
